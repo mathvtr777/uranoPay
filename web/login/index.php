@@ -44,14 +44,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   if ($status === 'pendente') {
     $errorMessage = "Conta em análise, aguarde.";
-  } elseif ($status === 'rejeitado') {
+  }
+  elseif ($status === 'rejeitado') {
     $errorMessage = "Conta rejeitada, entre em contato com o suporte.";
-  } elseif ($hash && password_verify($senha, $hash)) {
+  }
+  elseif ($hash && password_verify($senha, $hash)) {
     // Credenciais corretas, armazene o email na sessão para uso posterior
     $_SESSION["email"] = $email;
     $successMessage = "Login efetuado com sucesso!";
     header("refresh:3;url=../home");
-  } else {
+  }
+  else {
     // Credenciais incorretas, exiba uma mensagem de erro
     $errorMessage = "Credenciais incorretas. Tente novamente.";
   }
@@ -92,7 +95,7 @@ $baseUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' 
       <div class="col-xxl-4 col-xl-5 col-lg-5 col-md-6 col-sm-8 col-12">
         <div class="my-5 d-flex justify-content-center">
           <a href="index.php">
-            <img src="../img/URANOPAY-branca.png" alt="logo" class="desktop-dark">
+            <img src="../img/zyro-logo-black.png" alt="logo" class="desktop-dark" style="filter: brightness(0) invert(1);">
           </a>
         </div>
 
@@ -130,13 +133,13 @@ $baseUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' 
 
 
                     <?php
-                    if (!empty($errorMessage)) {
-                      echo '<span class="login-error" style="color:red">' . $errorMessage . '</span>';
-                    }
-                    if (!empty($successMessage)) {
-                      echo '<p class="login-success">' . $successMessage . '</p>';
-                    }
-                    ?>
+if (!empty($errorMessage)) {
+  echo '<span class="login-error" style="color:red">' . $errorMessage . '</span>';
+}
+if (!empty($successMessage)) {
+  echo '<p class="login-success">' . $successMessage . '</p>';
+}
+?>
 
 
 
